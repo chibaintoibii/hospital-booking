@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/android": "^8.3.4",
     "@capacitor/core": "^8.3.4",
     "@vueuse/core": "^14.3.0",
     "pinia": "^3.0.4",
