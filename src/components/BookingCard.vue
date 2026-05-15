@@ -1,9 +1,9 @@
 <template>
-  <div class="booking-card" :class="'status-' + booking.status">
+  <div :class="'status-' + booking.status" class="booking-card">
     <div class="bk-header">
       <div class="bk-hospital">
         <span class="bk-hosp-name">{{ booking.hospitalName }}</span>
-        <span class="badge" :class="statusBadge">{{ statusLabel }}</span>
+        <span :class="statusBadge" class="badge">{{ statusLabel }}</span>
       </div>
       <p class="bk-id">{{ booking.id.toUpperCase() }}</p>
     </div>
@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <div class="bk-footer" v-if="booking.status === 'confirmed'">
+    <div v-if="booking.status === 'confirmed'" class="bk-footer">
       <button class="btn btn-danger" style="flex:1; padding: 10px" @click="$emit('cancel', booking.id)">
         ✕ Bekor qilish
       </button>
@@ -39,31 +39,36 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-import type { Booking } from '../types'
+<script lang="ts" setup>
+import {computed} from 'vue'
+import type {Booking} from '../types'
 
 const props = defineProps<{ booking: Booking }>()
 defineEmits(['cancel'])
 
 const statusLabel = computed(() => {
-  const map = { pending: 'Kutilmoqda', confirmed: 'Tasdiqlangan', cancelled: 'Bekor qilindi', completed: 'Tugallandi' }
+  const map = {pending: 'Kutilmoqda', confirmed: 'Tasdiqlangan', cancelled: 'Bekor qilindi', completed: 'Tugallandi'}
   return map[props.booking.status]
 })
 
 const statusBadge = computed(() => {
-  const map = { pending: 'badge-warning', confirmed: 'badge-success', cancelled: 'badge-danger', completed: 'badge-primary' }
+  const map = {
+    pending: 'badge-warning',
+    confirmed: 'badge-success',
+    cancelled: 'badge-danger',
+    completed: 'badge-primary'
+  }
   return map[props.booking.status]
 })
 
 const bedTypeLabel = computed(() => {
-  const map = { standard: 'Standart palata', vip: 'VIP palata', intensive: 'Kuzatuv palatasi' }
+  const map = {standard: 'Standart palata', vip: 'VIP palata', intensive: 'Kuzatuv palatasi'}
   return map[props.booking.bedType]
 })
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr)
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long' })
+  return d.toLocaleDateString('uz-UZ', {day: 'numeric', month: 'long'})
 }
 </script>
 
@@ -76,10 +81,22 @@ function formatDate(dateStr: string) {
   box-shadow: var(--shadow-sm);
 }
 
-.booking-card.status-confirmed { border-left: 4px solid var(--accent); }
-.booking-card.status-pending { border-left: 4px solid var(--warning); }
-.booking-card.status-cancelled { border-left: 4px solid var(--danger); opacity: 0.7; }
-.booking-card.status-completed { border-left: 4px solid var(--primary); }
+.booking-card.status-confirmed {
+  border-left: 4px solid var(--accent);
+}
+
+.booking-card.status-pending {
+  border-left: 4px solid var(--warning);
+}
+
+.booking-card.status-cancelled {
+  border-left: 4px solid var(--danger);
+  opacity: 0.7;
+}
+
+.booking-card.status-completed {
+  border-left: 4px solid var(--primary);
+}
 
 .bk-header {
   padding: 14px 14px 10px;
@@ -93,8 +110,18 @@ function formatDate(dateStr: string) {
   margin-bottom: 4px;
 }
 
-.bk-hosp-name { font-size: 14px; font-weight: 700; flex: 1; margin-right: 8px; }
-.bk-id { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.bk-hosp-name {
+  font-size: 14px;
+  font-weight: 700;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.bk-id {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono), sans-serif;
+}
 
 .bk-body {
   padding: 10px 14px;
@@ -117,7 +144,10 @@ function formatDate(dateStr: string) {
   font-size: 14px;
 }
 
-.bi-icon { font-size: 14px; flex-shrink: 0; }
+.bi-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
 
 .bk-footer {
   padding: 10px 14px 14px;

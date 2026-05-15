@@ -9,7 +9,7 @@
             class="search-input"
             placeholder="Kasalxona, shahar yoki ixtisoslik..."
         />
-        <button v-if="search" @click="search = ''" class="clear-btn">✕</button>
+        <button v-if="search" class="clear-btn" @click="search = ''">✕</button>
       </div>
     </div>
 
@@ -18,8 +18,8 @@
         <button
             v-for="city in cities"
             :key="city"
-            class="chip"
             :class="{ active: selectedCity === city }"
+            class="chip"
             @click="selectedCity = selectedCity === city ? '' : city"
         >
           {{ city }}
@@ -28,11 +28,11 @@
     </div>
 
     <div class="section">
-      <p class="result-count" v-if="filtered.length > 0">
+      <p v-if="filtered.length > 0" class="result-count">
         {{ filtered.length }} ta natija topildi
       </p>
 
-      <div class="hospitals-list" v-if="filtered.length > 0">
+      <div v-if="filtered.length > 0" class="hospitals-list">
         <HospitalCard
             v-for="(h, i) in filtered"
             :key="h.id"
@@ -42,7 +42,7 @@
         />
       </div>
 
-      <div class="empty-state" v-else>
+      <div v-else class="empty-state">
         <div class="empty-icon">🔍</div>
         <h3>Natija topilmadi</h3>
         <p>Boshqa kalit so'z bilan urinib ko'ring</p>
@@ -51,9 +51,9 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import { hospitals } from '../data/hospitals'
+<script lang="ts" setup>
+import {computed, ref} from 'vue'
+import {hospitals} from '../data/hospitals'
 import HospitalCard from '../components/HospitalCard.vue'
 
 const search = ref('')
@@ -100,13 +100,15 @@ const filtered = computed(() => {
   flex: 1;
   border: none;
   background: transparent;
-  font-family: var(--font);
+  font-family: var(--font) sans-serif;
   font-size: 14px;
   color: var(--text-primary);
   outline: none;
 }
 
-.search-input::placeholder { color: var(--text-muted); }
+.search-input::placeholder {
+  color: var(--text-muted);
+}
 
 .clear-btn {
   background: none;

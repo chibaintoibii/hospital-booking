@@ -11,14 +11,14 @@ import HospitalDetailView from "../views/HospitalDetailView.vue";
 const router = createRouter({
     history: createWebHashHistory(),
     routes: [
-        { path: '/', component: HomeView },
-        { path: '/hospitals', component: HospitalsView },
-        { path: '/hospital/:id', component: HospitalDetailView },
-        { path: '/booking/:hospitalId/:departmentId/:doctorId', component: BookingView },
-        { path: '/booking-success/:bookingId', component: BookingSuccessView },
-        { path: '/my-bookings', component: MyBookingsView },
-        { path: '/profile', component: ProfileView },
-        { path: '/login', component: LoginView },
+        {path: '/', component: HomeView},
+        {path: '/hospitals', component: HospitalsView},
+        {path: '/hospital/:id', component: HospitalDetailView},
+        {path: '/booking/:hospitalId/:departmentId/:doctorId', component: BookingView},
+        {path: '/booking-success/:bookingId', component: BookingSuccessView},
+        {path: '/my-bookings', component: MyBookingsView},
+        {path: '/profile', component: ProfileView},
+        {path: '/login', component: LoginView},
     ]
 })
 

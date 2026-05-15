@@ -1,4 +1,4 @@
-import type { Hospital } from '../types'
+import type {Hospital} from '../types'
 
 export const hospitals: Hospital[] = [
     {
@@ -27,9 +27,36 @@ export const hospitals: Hospital[] = [
                         rating: 4.9,
                         avatar: 'AK',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
-                            { day: '2025-06-04', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-04',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     },
                     {
@@ -40,8 +67,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.7,
                         avatar: 'MY',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -59,8 +104,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.8,
                         avatar: 'BR',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -78,8 +141,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.9,
                         avatar: 'ST',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: false }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -97,8 +178,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.95,
                         avatar: 'NH',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
-                            { day: '2025-06-04', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
+                            {
+                                day: '2025-06-04',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -131,8 +230,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.8,
                         avatar: 'ZN',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -150,8 +267,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.9,
                         avatar: 'UM',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
-                            { day: '2025-06-04', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
+                            {
+                                day: '2025-06-04',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -169,8 +304,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.75,
                         avatar: 'DQ',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: false }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -203,8 +356,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.85,
                         avatar: 'BX',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -222,8 +393,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.7,
                         avatar: 'JS',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
-                            { day: '2025-06-04', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-04',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -256,8 +445,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.92,
                         avatar: 'ME',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: true }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: false }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: true }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: true}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: false}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]
@@ -275,8 +482,26 @@ export const hospitals: Hospital[] = [
                         rating: 4.65,
                         avatar: 'FA',
                         schedule: [
-                            { day: '2025-06-02', slots: [{ time: '09:00', available: true }, { time: '10:00', available: false }, { time: '11:00', available: true }, { time: '14:00', available: true }, { time: '15:00', available: false }] },
-                            { day: '2025-06-03', slots: [{ time: '09:00', available: true }, { time: '10:00', available: true }, { time: '11:00', available: false }, { time: '14:00', available: false }, { time: '15:00', available: true }] },
+                            {
+                                day: '2025-06-02',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: false
+                                }, {time: '11:00', available: true}, {time: '14:00', available: true}, {
+                                    time: '15:00',
+                                    available: false
+                                }]
+                            },
+                            {
+                                day: '2025-06-03',
+                                slots: [{time: '09:00', available: true}, {
+                                    time: '10:00',
+                                    available: true
+                                }, {time: '11:00', available: false}, {time: '14:00', available: false}, {
+                                    time: '15:00',
+                                    available: true
+                                }]
+                            },
                         ]
                     }
                 ]

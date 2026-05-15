@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
-import type { Booking, User } from '../types'
+import {defineStore} from 'pinia'
+import {computed, ref} from 'vue'
+import type {Booking, User} from '../types'
 
 export const useBookingStore = defineStore('bookings', () => {
     const bookings = ref<Booking[]>(loadBookings())
@@ -10,14 +10,18 @@ export const useBookingStore = defineStore('bookings', () => {
         try {
             const data = localStorage.getItem('hospital_bookings')
             return data ? JSON.parse(data) : []
-        } catch { return [] }
+        } catch {
+            return []
+        }
     }
 
     function loadUser(): User | null {
         try {
             const data = localStorage.getItem('hospital_user')
             return data ? JSON.parse(data) : null
-        } catch { return null }
+        } catch {
+            return null
+        }
     }
 
     function saveBookings() {

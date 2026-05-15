@@ -13,22 +13,22 @@
       <div class="form-stack">
         <div class="input-group">
           <label class="input-label">To'liq ism *</label>
-          <input v-model="form.name" class="input" placeholder="Familiya Ism Sharif" />
+          <input v-model="form.name" class="input" placeholder="Familiya Ism Sharif"/>
         </div>
         <div class="input-group">
           <label class="input-label">Telefon raqam *</label>
-          <input v-model="form.phone" class="input" placeholder="+998 90 123 45 67" type="tel" />
+          <input v-model="form.phone" class="input" placeholder="+998 90 123 45 67" type="tel"/>
         </div>
         <div class="input-group">
           <label class="input-label">Email (ixtiyoriy)</label>
-          <input v-model="form.email" class="input" placeholder="email@example.com" type="email" />
+          <input v-model="form.email" class="input" placeholder="email@example.com" type="email"/>
         </div>
 
         <button
-            class="btn btn-primary btn-full"
-            @click="handleLogin"
             :disabled="!form.name.trim() || !form.phone.trim()"
+            class="btn btn-primary btn-full"
             style="margin-top: 8px"
+            @click="handleLogin"
         >
           ✓ Tizimga kirish
         </button>
@@ -41,15 +41,15 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useBookingStore } from '../stores/booking'
+<script lang="ts" setup>
+import {ref} from 'vue'
+import {useRouter} from 'vue-router'
+import {useBookingStore} from '../stores/booking'
 
 const router = useRouter()
 const store = useBookingStore()
 
-const form = ref({ name: '', phone: '', email: '' })
+const form = ref({name: '', phone: '', email: ''})
 
 function handleLogin() {
   if (!form.value.name.trim() || !form.value.phone.trim()) return
@@ -84,7 +84,7 @@ function handleLogin() {
 .app-icon {
   font-size: 64px;
   margin-bottom: 16px;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
 }
 
 .app-title {
@@ -109,7 +109,14 @@ function handleLogin() {
   margin-top: -20px;
 }
 
-.form-sub { font-size: 14px; color: var(--text-secondary); }
+.form-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
 
-.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 </style>

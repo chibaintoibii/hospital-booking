@@ -7,7 +7,7 @@
           <p class="greeting">Xush kelibsiz 👋</p>
           <h1 class="user-name">{{ store.user?.name || 'Mehmon' }}</h1>
         </div>
-        <router-link to="/profile" class="avatar-btn">
+        <router-link class="avatar-btn" to="/profile">
           <span>{{ userInitials }}</span>
         </router-link>
       </div>
@@ -41,7 +41,7 @@
     </div>
 
     <!-- Active booking alert -->
-    <div class="section" v-if="store.activeBookings.length > 0" style="padding-bottom: 0;">
+    <div v-if="store.activeBookings.length > 0" class="section" style="padding-bottom: 0;">
       <div class="active-booking-card fade-in" @click="$router.push('/my-bookings')">
         <div class="active-booking-header">
           <span class="pulse-dot"></span>
@@ -49,7 +49,8 @@
         </div>
         <div class="active-booking-info">
           <p class="booking-hospital">{{ store.activeBookings[0].hospitalName }}</p>
-          <p class="booking-detail">{{ store.activeBookings[0].departmentName }} • {{ formatDate(store.activeBookings[0].date) }}</p>
+          <p class="booking-detail">{{ store.activeBookings[0].departmentName }} •
+            {{ formatDate(store.activeBookings[0].date) }}</p>
           <p class="booking-time">🕐 {{ store.activeBookings[0].time }}</p>
         </div>
         <div class="active-booking-arrow">›</div>
@@ -78,7 +79,7 @@
     <div class="section">
       <div class="section-title">
         <h2>Tavsiya etilgan</h2>
-        <router-link to="/hospitals" class="see-all">Barchasi →</router-link>
+        <router-link class="see-all" to="/hospitals">Barchasi →</router-link>
       </div>
       <div class="hospitals-list">
         <HospitalCard
@@ -93,11 +94,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { useBookingStore } from '../stores/booking.ts'
-import { hospitals } from '../data/hospitals'
+<script lang="ts" setup>
+import {computed} from 'vue'
+import {useRouter} from 'vue-router'
+import {useBookingStore} from '../stores/booking.ts'
+import {hospitals} from '../data/hospitals'
 import HospitalCard from '../components/HospitalCard.vue'
 
 const router = useRouter()
@@ -117,14 +118,14 @@ const featuredHospitals = computed(() =>
 )
 
 const categories = [
-  { icon: '❤️', name: 'Kardiologiya' },
-  { icon: '🧠', name: 'Nevrologiya' },
-  { icon: '🦴', name: 'Ortopediya' },
-  { icon: '👶', name: 'Pediatriya' },
-  { icon: '👁️', name: 'Oftalmologiya' },
-  { icon: '💊', name: 'Endokrinologiya' },
-  { icon: '🔬', name: 'Jarrohlik' },
-  { icon: '🩺', name: 'Onkologiya' },
+  {icon: '❤️', name: 'Kardiologiya'},
+  {icon: '🧠', name: 'Nevrologiya'},
+  {icon: '🦴', name: 'Ortopediya'},
+  {icon: '👶', name: 'Pediatriya'},
+  {icon: '👁️', name: 'Oftalmologiya'},
+  {icon: '💊', name: 'Endokrinologiya'},
+  {icon: '🔬', name: 'Jarrohlik'},
+  {icon: '🩺', name: 'Onkologiya'},
 ]
 
 function goToSearch() {
@@ -133,7 +134,7 @@ function goToSearch() {
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr)
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long' })
+  return d.toLocaleDateString('uz-UZ', {day: 'numeric', month: 'long'})
 }
 </script>
 
@@ -166,7 +167,7 @@ function formatDate(dateStr: string) {
 .avatar-btn {
   width: 44px;
   height: 44px;
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -175,26 +176,28 @@ function formatDate(dateStr: string) {
   font-weight: 700;
   font-size: 16px;
   text-decoration: none;
-  border: 2px solid rgba(255,255,255,0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .search-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255,255,255,0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   padding: 12px 16px;
   cursor: pointer;
 }
 
-.search-icon { font-size: 16px; }
+.search-icon {
+  font-size: 16px;
+}
 
 .search-placeholder {
   font-size: 14px;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* Stats */
@@ -212,13 +215,36 @@ function formatDate(dateStr: string) {
   box-shadow: var(--shadow-md);
 }
 
-.stat-blue { background: var(--primary); color: white; }
-.stat-green { background: var(--accent); color: white; }
-.stat-orange { background: var(--warning); color: white; }
+.stat-blue {
+  background: var(--primary);
+  color: white;
+}
 
-.stat-icon { font-size: 22px; margin-bottom: 6px; }
-.stat-num { font-size: 22px; font-weight: 800; }
-.stat-label { font-size: 11px; font-weight: 500; opacity: 0.85; }
+.stat-green {
+  background: var(--accent);
+  color: white;
+}
+
+.stat-orange {
+  background: var(--warning);
+  color: white;
+}
+
+.stat-icon {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.stat-num {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
 
 /* Active booking */
 .active-booking-card {
@@ -233,7 +259,9 @@ function formatDate(dateStr: string) {
   transition: transform 0.2s;
 }
 
-.active-booking-card:active { transform: scale(0.98); }
+.active-booking-card:active {
+  transform: scale(0.98);
+}
 
 .active-booking-header {
   display: flex;
@@ -259,7 +287,9 @@ function formatDate(dateStr: string) {
   color: var(--accent);
 }
 
-.active-booking-info { flex: 1; }
+.active-booking-info {
+  flex: 1;
+}
 
 .booking-hospital {
   font-size: 15px;
@@ -312,8 +342,16 @@ function formatDate(dateStr: string) {
   border-color: var(--primary);
 }
 
-.cat-icon { font-size: 26px; }
-.cat-name { font-size: 10px; font-weight: 600; color: var(--text-secondary); text-align: center; }
+.cat-icon {
+  font-size: 26px;
+}
+
+.cat-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
 
 /* Hospital list */
 .hospitals-list {

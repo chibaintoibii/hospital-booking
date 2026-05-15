@@ -9,17 +9,17 @@
       <button
           v-for="tab in tabs"
           :key="tab.id"
-          class="tab-btn"
           :class="{ active: activeTab === tab.id }"
+          class="tab-btn"
           @click="activeTab = tab.id"
       >
         {{ tab.label }}
-        <span class="tab-count" v-if="tab.count > 0">{{ tab.count }}</span>
+        <span v-if="tab.count > 0" class="tab-count">{{ tab.count }}</span>
       </button>
     </div>
 
     <!-- Active bookings -->
-    <div class="section" v-if="activeTab === 'active'">
+    <div v-if="activeTab === 'active'" class="section">
       <div v-if="store.activeBookings.length > 0" class="bookings-list">
         <BookingCard
             v-for="(b, i) in store.activeBookings"
@@ -30,18 +30,18 @@
             @cancel="cancelBooking"
         />
       </div>
-      <div class="empty-state" v-else>
+      <div v-else class="empty-state">
         <div class="empty-icon">📋</div>
         <h3>Aktiv bron yo'q</h3>
         <p>Kasalxona qidirish va joyingizni band qiling</p>
-        <router-link to="/hospitals" class="btn btn-primary" style="margin-top: 8px">
+        <router-link class="btn btn-primary" style="margin-top: 8px" to="/hospitals">
           Kasalxona tanlash →
         </router-link>
       </div>
     </div>
 
     <!-- Past bookings -->
-    <div class="section" v-if="activeTab === 'past'">
+    <div v-if="activeTab === 'past'" class="section">
       <div v-if="store.pastBookings.length > 0" class="bookings-list">
         <BookingCard
             v-for="(b, i) in store.pastBookings"
@@ -51,7 +51,7 @@
             class="fade-in"
         />
       </div>
-      <div class="empty-state" v-else>
+      <div v-else class="empty-state">
         <div class="empty-icon">🗂️</div>
         <h3>Tarix mavjud emas</h3>
         <p>Tugallangan yoki bekor qilingan bronlar shu yerda ko'rinadi</p>
@@ -60,17 +60,17 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useBookingStore } from '../stores/booking.ts'
+<script lang="ts" setup>
+import {computed, ref} from 'vue'
+import {useBookingStore} from '../stores/booking.ts'
 import BookingCard from "../components/BookingCard.vue";
 
 const store = useBookingStore()
 const activeTab = ref('active')
 
 const tabs = computed(() => [
-  { id: 'active', label: 'Aktiv', count: store.activeBookings.length },
-  { id: 'past', label: 'Tarix', count: store.pastBookings.length },
+  {id: 'active', label: 'Aktiv', count: store.activeBookings.length},
+  {id: 'past', label: 'Tarix', count: store.pastBookings.length},
 ])
 
 function cancelBooking(id: string) {
@@ -98,9 +98,9 @@ function cancelBooking(id: string) {
   gap: 6px;
   padding: 8px 18px;
   background: var(--bg-input);
-  border: 1.5px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 100px;
-  font-family: var(--font);
+  font-family: var(--font), sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
@@ -115,7 +115,7 @@ function cancelBooking(id: string) {
 }
 
 .tab-count {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 10px;
   padding: 1px 6px;
   font-size: 11px;

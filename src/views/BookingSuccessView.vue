@@ -8,7 +8,7 @@
       <h1 class="success-title">Bron tasdiqlandi!</h1>
       <p class="success-sub">Sizning joyingiz muvaffaqiyatli band qilindi</p>
 
-      <div class="booking-card slide-up" v-if="booking">
+      <div v-if="booking" class="booking-card slide-up">
         <div class="bk-id">
           <span class="bk-id-label">Bron raqami</span>
           <span class="bk-id-val">{{ booking.id.toUpperCase() }}</span>
@@ -65,11 +65,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { useBookingStore } from '../stores/booking'
-import type { BedType } from '../types'
+<script lang="ts" setup>
+import {computed} from 'vue'
+import {useRoute} from 'vue-router'
+import {useBookingStore} from '../stores/booking'
+import type {BedType} from '../types'
 
 const route = useRoute()
 const store = useBookingStore()
@@ -80,16 +80,19 @@ const booking = computed(() =>
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr)
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString('uz-UZ', {day: 'numeric', month: 'long', year: 'numeric'})
 }
 
 function formatTime(isoStr: string) {
   const d = new Date(isoStr)
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })
+  return d.toLocaleDateString('uz-UZ', {
+    day: 'numeric',
+    month: 'short'
+  }) + ' ' + d.toLocaleTimeString('uz-UZ', {hour: '2-digit', minute: '2-digit'})
 }
 
 function bedTypeLabel(type: BedType) {
-  const map = { standard: 'Standart palata', vip: 'VIP palata', intensive: 'Kuzatuv palatasi' }
+  const map = {standard: 'Standart palata', vip: 'VIP palata', intensive: 'Kuzatuv palatasi'}
   return map[type]
 }
 </script>
@@ -127,13 +130,19 @@ function bedTypeLabel(type: BedType) {
   justify-content: center;
   font-size: 42px;
   color: white;
-  box-shadow: 0 8px 32px rgba(0,200,150,0.35);
+  box-shadow: 0 8px 32px rgba(0, 200, 150, 0.35);
   animation: checkPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 
 @keyframes checkPop {
-  from { transform: scale(0); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .success-title {
@@ -166,8 +175,19 @@ function bedTypeLabel(type: BedType) {
   margin-bottom: 12px;
 }
 
-.bk-id-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-.bk-id-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--primary); }
+.bk-id-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.bk-id-val {
+  font-family: var(--font-mono), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
 
 .bk-row {
   display: flex;
@@ -178,10 +198,25 @@ function bedTypeLabel(type: BedType) {
   border-bottom: 1px solid var(--border);
 }
 
-.bk-row:last-of-type { border-bottom: none; }
-.bk-label { color: var(--text-secondary); }
-.bk-val { font-weight: 600; max-width: 180px; text-align: right; font-size: 13px; }
-.bk-row.highlight .bk-val { color: var(--primary); font-size: 16px; }
+.bk-row:last-of-type {
+  border-bottom: none;
+}
+
+.bk-label {
+  color: var(--text-secondary);
+}
+
+.bk-val {
+  font-weight: 600;
+  max-width: 180px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.bk-row.highlight .bk-val {
+  color: var(--primary);
+  font-size: 16px;
+}
 
 .status-row {
   display: flex;
@@ -190,7 +225,10 @@ function bedTypeLabel(type: BedType) {
   margin-top: 12px;
 }
 
-.bk-time { font-size: 12px; color: var(--text-muted); }
+.bk-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
 
 .action-btns {
   width: 100%;

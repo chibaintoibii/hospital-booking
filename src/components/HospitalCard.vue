@@ -10,10 +10,10 @@
       </div>
       <p class="hosp-address">📍 {{ hospital.city }}, {{ hospital.address }}</p>
       <div class="hosp-tags">
-        <span class="chip" v-for="spec in hospital.specializations.slice(0, 2)" :key="spec">{{ spec }}</span>
+        <span v-for="spec in hospital.specializations.slice(0, 2)" :key="spec" class="chip">{{ spec }}</span>
       </div>
       <div class="hosp-footer">
-        <span class="beds-info" :class="{ 'beds-low': hospital.availableBeds < 10 }">
+        <span :class="{ 'beds-low': hospital.availableBeds < 10 }" class="beds-info">
           🛏️ {{ hospital.availableBeds }} bo'sh o'rin
         </span>
         <span class="book-btn">Bron qilish →</span>
@@ -22,8 +22,9 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import type { Hospital } from '../types'
+<script lang="ts" setup>
+import type {Hospital} from '../types'
+
 defineProps<{ hospital: Hospital }>()
 </script>
 
@@ -57,7 +58,10 @@ defineProps<{ hospital: Hospital }>()
   flex-shrink: 0;
 }
 
-.card-body { flex: 1; min-width: 0; }
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
 
 .card-header-row {
   display: flex;
@@ -115,7 +119,9 @@ defineProps<{ hospital: Hospital }>()
   font-weight: 600;
 }
 
-.beds-low { color: var(--warning); }
+.beds-low {
+  color: var(--warning);
+}
 
 .book-btn {
   font-size: 13px;

@@ -1,5 +1,5 @@
 <template>
-  <div class="page booking-page" v-if="hospital && department && doctor">
+  <div v-if="hospital && department && doctor" class="page booking-page">
     <!-- Header -->
     <div class="booking-header">
       <button class="back-btn white-back" @click="$router.back()">← Orqaga</button>
@@ -11,8 +11,8 @@
       <div
           v-for="(step, i) in steps"
           :key="i"
-          class="progress-step"
           :class="{ active: currentStep === i, done: currentStep > i }"
+          class="progress-step"
       >
         <div class="step-dot">{{ currentStep > i ? '✓' : i + 1 }}</div>
         <span class="step-label">{{ step }}</span>
@@ -20,7 +20,7 @@
     </div>
 
     <!-- Step 1: Doctor & Bed type -->
-    <div class="section slide-up" v-if="currentStep === 0">
+    <div v-if="currentStep === 0" class="section slide-up">
       <div class="selected-info-card">
         <div class="doc-avatar-lg">{{ doctor.avatar }}</div>
         <div>
@@ -37,8 +37,8 @@
         <div
             v-for="bt in bedOptions"
             :key="bt.type"
-            class="bed-option"
             :class="{ selected: selectedBedType === bt.type }"
+            class="bed-option"
             @click="selectedBedType = bt.type"
         >
           <div class="bed-opt-icon">{{ bt.icon }}</div>
@@ -47,7 +47,7 @@
             <p class="bed-opt-price">{{ bt.price }}</p>
             <p class="bed-opt-desc">{{ bt.desc }}</p>
           </div>
-          <div class="radio-dot" :class="{ active: selectedBedType === bt.type }"></div>
+          <div :class="{ active: selectedBedType === bt.type }" class="radio-dot"></div>
         </div>
       </div>
 
@@ -57,15 +57,15 @@
     </div>
 
     <!-- Step 2: Date & Time -->
-    <div class="section slide-up" v-if="currentStep === 1">
+    <div v-if="currentStep === 1" class="section slide-up">
       <h3 style="margin-bottom: 14px">Sana tanlang</h3>
 
       <div class="date-scroll scroll-row" style="margin-bottom: 20px">
         <div
             v-for="date in availableDates"
             :key="date.value"
-            class="date-chip"
             :class="{ active: selectedDate === date.value }"
+            class="date-chip"
             @click="selectedDate = date.value"
         >
           <span class="date-day">{{ date.dayName }}</span>
@@ -76,23 +76,23 @@
 
       <div v-if="selectedDate">
         <h3 style="margin-bottom: 12px">Vaqt tanlang</h3>
-        <div class="time-grid" v-if="timeSlots.length > 0">
+        <div v-if="timeSlots.length > 0" class="time-grid">
           <button
               v-for="slot in timeSlots"
               :key="slot.time"
-              class="time-slot"
               :class="{
               active: selectedTime === slot.time,
               unavailable: !slot.available
             }"
               :disabled="!slot.available"
+              class="time-slot"
               @click="selectedTime = slot.time"
           >
             {{ slot.time }}
-            <span class="slot-status" v-if="!slot.available">Band</span>
+            <span v-if="!slot.available" class="slot-status">Band</span>
           </button>
         </div>
-        <div class="empty-state" v-else style="padding: 30px">
+        <div v-else class="empty-state" style="padding: 30px">
           <p>Bu sana uchun bo'sh vaqt yo'q</p>
         </div>
       </div>
@@ -104,36 +104,39 @@
       <div class="step-btns">
         <button class="btn btn-secondary" @click="currentStep--">← Orqaga</button>
         <button
-            class="btn btn-primary"
             :disabled="!selectedDate || !selectedTime"
+            class="btn btn-primary"
             @click="nextStep"
-        >Davom etish →</button>
+        >Davom etish →
+        </button>
       </div>
     </div>
 
     <!-- Step 3: Patient info -->
-    <div class="section slide-up" v-if="currentStep === 2">
+    <div v-if="currentStep === 2" class="section slide-up">
       <h3 style="margin-bottom: 16px">Bemor ma'lumotlari</h3>
 
       <div class="form-stack">
         <div class="input-group">
           <label class="input-label">To'liq ism *</label>
-          <input v-model="form.patientName" class="input" placeholder="Familiya Ism Sharif" />
+          <input v-model="form.patientName" class="input" placeholder="Familiya Ism Sharif"/>
         </div>
 
         <div class="input-group">
           <label class="input-label">Telefon raqam *</label>
-          <input v-model="form.patientPhone" class="input" placeholder="+998 90 123 45 67" type="tel" />
+          <input v-model="form.patientPhone" class="input" placeholder="+998 90 123 45 67" type="tel"/>
         </div>
 
         <div class="input-group">
           <label class="input-label">Yosh *</label>
-          <input v-model.number="form.patientAge" class="input" placeholder="Yoshingizni kiriting" type="number" min="1" max="120" />
+          <input v-model.number="form.patientAge" class="input" max="120" min="1" placeholder="Yoshingizni kiriting"
+                 type="number"/>
         </div>
 
         <div class="input-group">
           <label class="input-label">Qo'shimcha ma'lumot (ixtiyoriy)</label>
-          <textarea v-model="form.notes" class="input" placeholder="Kasallik tarixi, alergiyalar..." rows="3" style="resize: none"></textarea>
+          <textarea v-model="form.notes" class="input" placeholder="Kasallik tarixi, alergiyalar..." rows="3"
+                    style="resize: none"></textarea>
         </div>
       </div>
 
@@ -151,21 +154,22 @@
       <div class="step-btns">
         <button class="btn btn-secondary" @click="currentStep--">← Orqaga</button>
         <button
-            class="btn btn-primary"
             :disabled="!canSubmit"
+            class="btn btn-primary"
             @click="submitBooking"
-        >✓ Tasdiqlash</button>
+        >✓ Tasdiqlash
+        </button>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { hospitals } from '../data/hospitals'
-import { useBookingStore } from '../stores/booking'
-import type { BedType } from '../types'
+<script lang="ts" setup>
+import {computed, ref} from 'vue'
+import {useRoute, useRouter} from 'vue-router'
+import {hospitals} from '../data/hospitals'
+import {useBookingStore} from '../stores/booking'
+import type {BedType} from '../types'
 
 const route = useRoute()
 const router = useRouter()
@@ -190,9 +194,27 @@ const form = ref({
 })
 
 const bedOptions = [
-  { type: 'standard' as BedType, icon: '🛏️', name: 'Standart palata', price: '150,000 so\'m/kun', desc: '2-4 kishilik, asosiy jihozlar' },
-  { type: 'vip' as BedType, icon: '🌟', name: 'VIP palata', price: '450,000 so\'m/kun', desc: '1 kishilik, alohida hammon va TV' },
-  { type: 'intensive' as BedType, icon: '⚕️', name: 'Kuzatuv palatasi', price: '300,000 so\'m/kun', desc: 'Tibbiy kuzatuv ostida' },
+  {
+    type: 'standard' as BedType,
+    icon: '🛏️',
+    name: 'Standart palata',
+    price: '150,000 so\'m/kun',
+    desc: '2-4 kishilik, asosiy jihozlar'
+  },
+  {
+    type: 'vip' as BedType,
+    icon: '🌟',
+    name: 'VIP palata',
+    price: '450,000 so\'m/kun',
+    desc: '1 kishilik, alohida hammon va TV'
+  },
+  {
+    type: 'intensive' as BedType,
+    icon: '⚕️',
+    name: 'Kuzatuv palatasi',
+    price: '300,000 so\'m/kun',
+    desc: 'Tibbiy kuzatuv ostida'
+  },
 ]
 
 const selectedBedLabel = computed(() =>
@@ -210,9 +232,9 @@ const availableDates = computed(() => {
     const d = new Date(s.day)
     return {
       value: s.day,
-      dayName: d.toLocaleDateString('uz-UZ', { weekday: 'short' }),
+      dayName: d.toLocaleDateString('uz-UZ', {weekday: 'short'}),
       dayNum: d.getDate().toString(),
-      month: d.toLocaleDateString('uz-UZ', { month: 'short' }),
+      month: d.toLocaleDateString('uz-UZ', {month: 'short'}),
       hasSlots: s.slots.some(sl => sl.available)
     }
   }).filter(d => d.hasSlots)
@@ -261,7 +283,7 @@ function submitBooking() {
 function formatDate(dateStr: string) {
   if (!dateStr) return ''
   const d = new Date(dateStr)
-  return d.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString('uz-UZ', {day: 'numeric', month: 'long', year: 'numeric'})
 }
 </script>
 
@@ -272,7 +294,10 @@ function formatDate(dateStr: string) {
   color: white;
 }
 
-.white-back { color: rgba(255,255,255,0.9) !important; margin-bottom: 8px; }
+.white-back {
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin-bottom: 8px;
+}
 
 .header-title {
   color: white;
@@ -311,7 +336,9 @@ function formatDate(dateStr: string) {
   z-index: 0;
 }
 
-.progress-step:last-child::before { display: none; }
+.progress-step:last-child::before {
+  display: none;
+}
 
 .step-dot {
   width: 28px;
@@ -345,8 +372,13 @@ function formatDate(dateStr: string) {
   color: var(--text-muted);
 }
 
-.progress-step.active .step-label { color: var(--primary); }
-.progress-step.done .step-label { color: var(--accent); }
+.progress-step.active .step-label {
+  color: var(--primary);
+}
+
+.progress-step.done .step-label {
+  color: var(--accent);
+}
 
 /* Selected doctor card */
 .selected-info-card {
@@ -356,7 +388,7 @@ function formatDate(dateStr: string) {
   padding: 16px;
   background: var(--primary-light);
   border-radius: var(--radius-md);
-  border: 1.5px solid rgba(0,87,255,0.15);
+  border: 1.5px solid rgba(0, 87, 255, 0.15);
   margin-bottom: 16px;
 }
 
@@ -374,12 +406,28 @@ function formatDate(dateStr: string) {
   flex-shrink: 0;
 }
 
-.selected-doc-name { font-size: 16px; font-weight: 700; }
-.selected-doc-spec { font-size: 13px; color: var(--primary); font-weight: 600; }
-.selected-dept { font-size: 12px; color: var(--text-secondary); }
+.selected-doc-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.selected-doc-spec {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.selected-dept {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
 
 /* Bed options */
-.bed-options { display: flex; flex-direction: column; gap: 10px; }
+.bed-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
 .bed-option {
   display: flex;
@@ -398,11 +446,30 @@ function formatDate(dateStr: string) {
   background: var(--primary-light);
 }
 
-.bed-opt-icon { font-size: 28px; flex-shrink: 0; }
-.bed-opt-info { flex: 1; }
-.bed-opt-name { font-size: 15px; font-weight: 600; }
-.bed-opt-price { font-size: 13px; color: var(--primary); font-weight: 600; }
-.bed-opt-desc { font-size: 12px; color: var(--text-secondary); }
+.bed-opt-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.bed-opt-info {
+  flex: 1;
+}
+
+.bed-opt-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bed-opt-price {
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.bed-opt-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
 
 .radio-dot {
   width: 20px;
@@ -439,9 +506,23 @@ function formatDate(dateStr: string) {
   color: white;
 }
 
-.date-day { font-size: 11px; font-weight: 600; opacity: 0.7; text-transform: uppercase; }
-.date-num { font-size: 20px; font-weight: 800; line-height: 1; }
-.date-month { font-size: 11px; opacity: 0.7; }
+.date-day {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.date-num {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.date-month {
+  font-size: 11px;
+  opacity: 0.7;
+}
 
 /* Time grid */
 .time-grid {
@@ -455,7 +536,7 @@ function formatDate(dateStr: string) {
   background: var(--bg-card);
   border: 2px solid var(--border);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), sans-serif;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -466,7 +547,9 @@ function formatDate(dateStr: string) {
   gap: 2px;
 }
 
-.time-slot:active { transform: scale(0.96); }
+.time-slot:active {
+  transform: scale(0.96);
+}
 
 .time-slot.active {
   background: var(--primary);
@@ -481,7 +564,11 @@ function formatDate(dateStr: string) {
   cursor: not-allowed;
 }
 
-.slot-status { font-size: 10px; font-family: var(--font); opacity: 0.6; }
+.slot-status {
+  font-size: 10px;
+  font-family: var(--font) sans-serif;
+  opacity: 0.6;
+}
 
 .no-date-msg {
   text-align: center;
@@ -491,7 +578,12 @@ function formatDate(dateStr: string) {
 }
 
 /* Form */
-.form-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
 
 /* Summary */
 .booking-summary {
@@ -511,10 +603,25 @@ function formatDate(dateStr: string) {
   border-bottom: 1px solid var(--border);
 }
 
-.summary-row:last-child { border-bottom: none; }
-.summary-row span:first-child { color: var(--text-secondary); }
-.summary-row span:last-child { font-weight: 600; max-width: 200px; text-align: right; font-size: 13px; }
-.summary-row.highlight span:last-child { color: var(--primary); font-size: 15px; }
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row span:first-child {
+  color: var(--text-secondary);
+}
+
+.summary-row span:last-child {
+  font-weight: 600;
+  max-width: 200px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.summary-row.highlight span:last-child {
+  color: var(--primary);
+  font-size: 15px;
+}
 
 /* Step buttons */
 .step-btns {
@@ -524,5 +631,8 @@ function formatDate(dateStr: string) {
   margin-top: 8px;
 }
 
-button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 </style>

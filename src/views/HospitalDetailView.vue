@@ -1,5 +1,5 @@
 <template>
-  <div class="page" v-if="hospital">
+  <div v-if="hospital" class="page">
     <!-- Hero -->
     <div class="hospital-hero">
       <button class="back-btn white-back" @click="$router.back()">← Orqaga</button>
@@ -41,14 +41,14 @@
     <div class="section" style="padding-bottom: 0">
       <h2 style="margin-bottom: 12px">Palata turlari</h2>
       <div class="bed-types">
-        <div class="bed-type" v-for="bt in bedTypes" :key="bt.type">
+        <div v-for="bt in bedTypes" :key="bt.type" class="bed-type">
           <span class="bed-icon">{{ bt.icon }}</span>
           <div>
             <p class="bed-name">{{ bt.name }}</p>
             <p class="bed-price">{{ bt.price }}</p>
           </div>
-          <span class="badge badge-success" v-if="bt.available">Bo'sh</span>
-          <span class="badge badge-danger" v-else>Band</span>
+          <span v-if="bt.available" class="badge badge-success">Bo'sh</span>
+          <span v-else class="badge badge-danger">Band</span>
         </div>
       </div>
     </div>
@@ -69,10 +69,10 @@
               <span class="dept-name">{{ dept.name }}</span>
             </div>
             <span class="dept-count">{{ dept.doctors.length }} shifokor</span>
-            <span class="dept-arrow" :class="{ open: openDepts.includes(dept.id) }">›</span>
+            <span :class="{ open: openDepts.includes(dept.id) }" class="dept-arrow">›</span>
           </div>
 
-          <div class="dept-doctors" v-if="openDepts.includes(dept.id)">
+          <div v-if="openDepts.includes(dept.id)" class="dept-doctors">
             <div
                 v-for="doc in dept.doctors"
                 :key="doc.id"
@@ -96,17 +96,17 @@
     </div>
   </div>
 
-  <div class="empty-state" v-else>
+  <div v-else class="empty-state">
     <div class="empty-icon">🏥</div>
     <h3>Topilmadi</h3>
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { hospitals } from '../data/hospitals'
-import type { Department, Doctor } from '../types'
+<script lang="ts" setup>
+import {ref} from 'vue'
+import {useRoute, useRouter} from 'vue-router'
+import {hospitals} from '../data/hospitals'
+import type {Department, Doctor} from '../types'
 
 const route = useRoute()
 const router = useRouter()
@@ -115,9 +115,9 @@ const hospital = hospitals.find(h => h.id === route.params.id)
 const openDepts = ref<string[]>(hospital?.departments.slice(0, 1).map(d => d.id) || [])
 
 const bedTypes = [
-  { type: 'standard', icon: '🛏️', name: 'Standart palata', price: '150,000 so\'m/kun', available: true },
-  { type: 'vip', icon: '🌟', name: 'VIP palata', price: '450,000 so\'m/kun', available: true },
-  { type: 'intensive', icon: '⚕️', name: 'Reanimatsiya', price: 'Shifokor bilan', available: false },
+  {type: 'standard', icon: '🛏️', name: 'Standart palata', price: '150,000 so\'m/kun', available: true},
+  {type: 'vip', icon: '🌟', name: 'VIP palata', price: '450,000 so\'m/kun', available: true},
+  {type: 'intensive', icon: '⚕️', name: 'Reanimatsiya', price: 'Shifokor bilan', available: false},
 ]
 
 function toggleDept(id: string) {
@@ -139,7 +139,7 @@ function selectDoctor(dept: Department, doc: Doctor) {
 }
 
 .white-back {
-  color: rgba(255,255,255,0.9) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
   margin-bottom: 16px;
 }
 
@@ -172,9 +172,17 @@ function selectDoctor(dept: Department, doc: Doctor) {
   flex-wrap: wrap;
 }
 
-.divider-dot { opacity: 0.5; }
-.text-green { color: #4ADE80; }
-.text-orange { color: #FBBA72; }
+.divider-dot {
+  opacity: 0.5;
+}
+
+.text-green {
+  color: #4ADE80;
+}
+
+.text-orange {
+  color: #FBBA72;
+}
 
 /* Info cards */
 .info-cards {
@@ -193,12 +201,29 @@ function selectDoctor(dept: Department, doc: Doctor) {
   border-radius: var(--radius-md);
 }
 
-.info-icon { font-size: 24px; }
-.info-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-.info-val { font-size: 14px; font-weight: 700; color: var(--primary); text-decoration: none; }
+.info-icon {
+  font-size: 24px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.info-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
 
 /* Bed types */
-.bed-types { display: flex; flex-direction: column; gap: 10px; }
+.bed-types {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
 .bed-type {
   display: flex;
@@ -210,13 +235,30 @@ function selectDoctor(dept: Department, doc: Doctor) {
   border-radius: var(--radius-md);
 }
 
-.bed-icon { font-size: 24px; }
-.bed-name { font-size: 14px; font-weight: 600; }
-.bed-price { font-size: 12px; color: var(--text-secondary); }
-.bed-type .badge { margin-left: auto; }
+.bed-icon {
+  font-size: 24px;
+}
+
+.bed-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bed-price {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.bed-type .badge {
+  margin-left: auto;
+}
 
 /* Departments */
-.departments { display: flex; flex-direction: column; gap: 10px; }
+.departments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
 .dept-section {
   background: var(--bg-card);
@@ -240,9 +282,19 @@ function selectDoctor(dept: Department, doc: Doctor) {
   flex: 1;
 }
 
-.dept-icon { font-size: 20px; }
-.dept-name { font-size: 15px; font-weight: 600; }
-.dept-count { font-size: 12px; color: var(--text-muted); }
+.dept-icon {
+  font-size: 20px;
+}
+
+.dept-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dept-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
 
 .dept-arrow {
   font-size: 20px;
@@ -251,7 +303,9 @@ function selectDoctor(dept: Department, doc: Doctor) {
   display: inline-block;
 }
 
-.dept-arrow.open { transform: rotate(90deg); }
+.dept-arrow.open {
+  transform: rotate(90deg);
+}
 
 .dept-doctors {
   border-top: 1px solid var(--border);
@@ -272,7 +326,9 @@ function selectDoctor(dept: Department, doc: Doctor) {
   transition: all 0.2s;
 }
 
-.doctor-card:active { transform: scale(0.98); }
+.doctor-card:active {
+  transform: scale(0.98);
+}
 
 .doc-avatar {
   width: 44px;
@@ -288,10 +344,25 @@ function selectDoctor(dept: Department, doc: Doctor) {
   flex-shrink: 0;
 }
 
-.doc-info { flex: 1; }
-.doc-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-.doc-spec { font-size: 12px; color: var(--text-secondary); }
-.doc-exp { font-size: 11px; color: var(--text-muted); }
+.doc-info {
+  flex: 1;
+}
+
+.doc-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.doc-spec {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.doc-exp {
+  font-size: 11px;
+  color: var(--text-muted);
+}
 
 .doc-right {
   display: flex;
@@ -308,7 +379,7 @@ function selectDoctor(dept: Department, doc: Doctor) {
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
-  font-family: var(--font);
+  font-family: var(--font) sans-serif;
   cursor: pointer;
   white-space: nowrap;
 }

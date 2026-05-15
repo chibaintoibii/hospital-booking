@@ -1,26 +1,26 @@
 <template>
   <div id="app-root">
     <router-view v-slot="{ Component }">
-      <transition name="page-slide" mode="out-in">
-        <component :is="Component" :key="$route.path" />
+      <transition mode="out-in" name="page-slide">
+        <component :is="Component" :key="$route.path"/>
       </transition>
     </router-view>
 
-    <nav class="bottom-nav" v-if="showNav">
-      <router-link to="/" class="nav-item" exact-active-class="active">
+    <nav v-if="showNav" class="bottom-nav">
+      <router-link class="nav-item" exact-active-class="active" to="/">
         <span class="nav-icon">🏠</span>
         <span class="nav-label">Bosh sahifa</span>
       </router-link>
-      <router-link to="/hospitals" class="nav-item" active-class="active">
+      <router-link active-class="active" class="nav-item" to="/hospitals">
         <span class="nav-icon">🏥</span>
         <span class="nav-label">Kasalxonalar</span>
       </router-link>
-      <router-link to="/my-bookings" class="nav-item" active-class="active">
+      <router-link active-class="active" class="nav-item" to="/my-bookings">
         <span class="nav-icon">📋</span>
         <span class="nav-label">Bronlarim</span>
-        <span class="nav-badge" v-if="activeCount > 0">{{ activeCount }}</span>
+        <span v-if="activeCount > 0" class="nav-badge">{{ activeCount }}</span>
       </router-link>
-      <router-link to="/profile" class="nav-item" active-class="active">
+      <router-link active-class="active" class="nav-item" to="/profile">
         <span class="nav-icon">👤</span>
         <span class="nav-label">Profil</span>
       </router-link>
@@ -28,10 +28,10 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { useBookingStore } from './stores/booking'
+<script lang="ts" setup>
+import {computed} from 'vue'
+import {useRoute} from 'vue-router'
+import {useBookingStore} from './stores/booking'
 
 const route = useRoute()
 const store = useBookingStore()
@@ -62,7 +62,7 @@ const activeCount = computed(() => store.activeBookings.length)
   justify-content: space-around;
   padding: 0 8px;
   z-index: 100;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .nav-item {
@@ -120,6 +120,14 @@ const activeCount = computed(() => store.activeBookings.length)
 .page-slide-leave-active {
   transition: all 0.25s ease;
 }
-.page-slide-enter-from { opacity: 0; transform: translateX(20px); }
-.page-slide-leave-to { opacity: 0; transform: translateX(-20px); }
+
+.page-slide-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.page-slide-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
 </style>

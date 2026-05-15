@@ -3,9 +3,9 @@
     <!-- Profile header -->
     <div class="profile-hero">
       <div class="profile-avatar">{{ userInitials }}</div>
-      <h2 class="profile-name" v-if="store.user">{{ store.user.name }}</h2>
-      <p class="profile-phone" v-if="store.user">{{ store.user.phone }}</p>
-      <p class="profile-guest" v-else>Tizimga kirmagan</p>
+      <h2 v-if="store.user" class="profile-name">{{ store.user.name }}</h2>
+      <p v-if="store.user" class="profile-phone">{{ store.user.phone }}</p>
+      <p v-else class="profile-guest">Tizimga kirmagan</p>
     </div>
 
     <!-- Stats -->
@@ -27,25 +27,25 @@
     </div>
 
     <!-- Edit profile form -->
-    <div class="section" v-if="!editing">
+    <div v-if="!editing" class="section">
       <div class="menu-list">
         <div class="menu-item" @click="editing = true">
           <span class="menu-icon">✏️</span>
           <span class="menu-label">Ma'lumotlarni tahrirlash</span>
           <span class="menu-arrow">›</span>
         </div>
-        <router-link to="/my-bookings" class="menu-item">
+        <router-link class="menu-item" to="/my-bookings">
           <span class="menu-icon">📋</span>
           <span class="menu-label">Bronlarim</span>
-          <span class="menu-badge" v-if="store.activeBookings.length > 0">{{ store.activeBookings.length }}</span>
+          <span v-if="store.activeBookings.length > 0" class="menu-badge">{{ store.activeBookings.length }}</span>
           <span class="menu-arrow">›</span>
         </router-link>
-        <router-link to="/hospitals" class="menu-item">
+        <router-link class="menu-item" to="/hospitals">
           <span class="menu-icon">🏥</span>
           <span class="menu-label">Kasalxonalar</span>
           <span class="menu-arrow">›</span>
         </router-link>
-        <div class="menu-item danger" @click="handleLogout" v-if="store.user">
+        <div v-if="store.user" class="menu-item danger" @click="handleLogout">
           <span class="menu-icon">🚪</span>
           <span class="menu-label">Chiqish</span>
           <span class="menu-arrow">›</span>
@@ -54,7 +54,7 @@
     </div>
 
     <!-- Edit form -->
-    <div class="section" v-if="editing">
+    <div v-if="editing" class="section">
       <div class="edit-header">
         <h3>Ma'lumotlarni tahrirlash</h3>
         <button class="cancel-edit" @click="editing = false">✕</button>
@@ -62,17 +62,17 @@
       <div class="form-stack">
         <div class="input-group">
           <label class="input-label">To'liq ism *</label>
-          <input v-model="editForm.name" class="input" placeholder="Familiya Ism Sharif" />
+          <input v-model="editForm.name" class="input" placeholder="Familiya Ism Sharif"/>
         </div>
         <div class="input-group">
           <label class="input-label">Telefon *</label>
-          <input v-model="editForm.phone" class="input" placeholder="+998 90 123 45 67" type="tel" />
+          <input v-model="editForm.phone" class="input" placeholder="+998 90 123 45 67" type="tel"/>
         </div>
         <div class="input-group">
           <label class="input-label">Email (ixtiyoriy)</label>
-          <input v-model="editForm.email" class="input" placeholder="email@example.com" type="email" />
+          <input v-model="editForm.email" class="input" placeholder="email@example.com" type="email"/>
         </div>
-        <button class="btn btn-primary btn-full" @click="saveProfile" :disabled="!editForm.name || !editForm.phone">
+        <button :disabled="!editForm.name || !editForm.phone" class="btn btn-primary btn-full" @click="saveProfile">
           💾 Saqlash
         </button>
       </div>
@@ -90,10 +90,10 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { useBookingStore } from '../stores/booking'
+<script lang="ts" setup>
+import {computed, ref} from 'vue'
+import {useRouter} from 'vue-router'
+import {useBookingStore} from '../stores/booking'
 
 const store = useBookingStore()
 const router = useRouter()
@@ -144,8 +144,8 @@ function handleLogout() {
 .profile-avatar {
   width: 80px;
   height: 80px;
-  background: rgba(255,255,255,0.2);
-  border: 3px solid rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -156,9 +156,21 @@ function handleLogout() {
   margin-bottom: 4px;
 }
 
-.profile-name { font-size: 20px; font-weight: 800; color: white; }
-.profile-phone { font-size: 14px; opacity: 0.8; }
-.profile-guest { font-size: 14px; opacity: 0.7; }
+.profile-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+}
+
+.profile-phone {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.profile-guest {
+  font-size: 14px;
+  opacity: 0.7;
+}
 
 .profile-stats {
   display: grid;
@@ -176,8 +188,17 @@ function handleLogout() {
   border: 1px solid var(--border);
 }
 
-.pstat-num { font-size: 26px; font-weight: 800; color: var(--primary); }
-.pstat-label { font-size: 11px; color: var(--text-secondary); font-weight: 600; }
+.pstat-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.pstat-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
 
 /* Menu */
 .menu-list {
@@ -200,12 +221,29 @@ function handleLogout() {
   color: var(--text-primary);
 }
 
-.menu-item:active { transform: scale(0.98); }
-.menu-item.danger { color: var(--danger); }
+.menu-item:active {
+  transform: scale(0.98);
+}
 
-.menu-icon { font-size: 20px; }
-.menu-label { flex: 1; font-size: 15px; font-weight: 500; }
-.menu-arrow { font-size: 20px; color: var(--text-muted); }
+.menu-item.danger {
+  color: var(--danger);
+}
+
+.menu-icon {
+  font-size: 20px;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.menu-arrow {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
 .menu-badge {
   background: var(--danger);
   color: white;
@@ -234,7 +272,11 @@ function handleLogout() {
   color: var(--text-muted);
 }
 
-.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
 /* App info */
 .app-info {
@@ -245,8 +287,27 @@ function handleLogout() {
   border: 1px solid var(--border);
 }
 
-.app-logo { font-size: 36px; margin-bottom: 8px; }
-.app-name { font-size: 18px; font-weight: 800; color: var(--primary); }
-.app-ver { font-size: 12px; color: var(--text-muted); margin: 4px 0; }
-.app-copy { font-size: 11px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+.app-logo {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.app-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.app-ver {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 4px 0;
+}
+
+.app-copy {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
 </style>
